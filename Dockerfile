@@ -4,4 +4,4 @@ COPY . /src
 
 WORKDIR /src
 
-CMD ["robot tests/test.robot"]
+CMD ["robot", "tests/test.robot"]
