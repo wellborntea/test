@@ -10,4 +10,4 @@ jobs:
         - name: Build docker images
           run: docker build -t local .
         - name: Run tests
-          run: docker run local robot tests/test.robot
+          run: docker run --user=1001:1001 -i local robot tests/test.robot
