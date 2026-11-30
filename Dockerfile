@@ -1,5 +1,7 @@
 FROM marketsquare/robotframework-browser
 
-COPY .
+COPY . /src
+
+WORKDIR /src
 
 CMD ["robot", "tests/test.robot"]
