@@ -28,8 +28,8 @@ jobs:
           with:
             name: test results
             path: |
-                test/output.xml
-                test/log.html
-                test/report.html
-                test/playwright-log.txt
+                output.xml
+                log.html
+                report.html
+                playwright-log.txt
 
