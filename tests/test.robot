@@ -15,6 +15,8 @@ Open and Verify Title
     New Page    ${BASE_URL}
     ${title}    Get Title    *=    Google
     Log To Console    Page title: ${title}
+    ${parent}=    Get Page Ids    CURRENT
+    Log To Console    Parent Page ID: ${parent}
     New Page    https://seznam.cz
     ${title}    Get Title    *=    Seznam
     Log To Console    Page title: ${title}
@@ -22,4 +24,9 @@ Open and Verify Title
     Click    css=[data-dot='search-button']
     Wait For Load State
     Log To Console    Searched for weather!
+    Switch Page        ${parent}[0]
+    Fill Text    css=textarea[name=q]    Počasí
+    Click    css=div[class='dRYYxd'] > button[role='link']
+    Wait For Load State
+
     Close Context
