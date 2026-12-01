@@ -1,6 +1,7 @@
 *** Settings ***
 Library    Browser
-Suite Setup    New Browser    firefox
+Resource    keywords.resource
+Suite Setup    Initialize Environment    dataset=Ahoj
 Suite Teardown    Close Browser    ALL
 Test Teardown    Run Keyword If Test Failed    Take Screenshot    fullPage=True
 

@@ -3,6 +3,11 @@ Documentation    Resource file
 Library    CustomLibrary.py
 
 *** Keywords ***
+Initialize Environment
+    [Arguments]    ${dataset} 
+    New Browser    firefox
+    Log To Console    Using setup: ${dataset}
+
 Connect to server
     Connect    https://test    2230
 
