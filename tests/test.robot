@@ -1,11 +1,24 @@
 *** Settings ***
 Library    Browser
+Suite Setup    New Browser    firefox
+Suite Teardown    Close Browser    ALL
+Test Teardown    Run Keyword If Test Failed    Take Screenshot    fullPage=True
+
+*** Variables ***
+${BASE_URL}    https://www.google.com
 
 *** Test Cases ***
 Open and Verify Title
-    New Browser    firefox
-    New Context    viewport={"width": 1920, "height": 1080}
-    New Page    https://www.google.com
+    [Tags]    test
+    New Context    viewport={"width": 1920, "height": 1080}    recordVideo={"dir": "test", 'showActions': {'position': 'bottom', 'style': {'title': 'font-size: 32px'}}}
+    New Page    ${BASE_URL}
     ${title}    Get Title    *=    Google
     Log To Console    Page title: ${title}
-    Close Browser
+    New Page    https://seznam.cz
+    ${title}    Get Title    *=    Seznam
+    Log To Console    Page title: ${title}
+    Fill Text    css=div > label > input[name=q]    Počasí
+    Click    css=[data-dot='search-button']
+    Wait For Load State
+    Log To Console    Searched for weather!
+    Close Context

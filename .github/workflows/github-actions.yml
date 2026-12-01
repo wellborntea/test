@@ -32,4 +32,5 @@ jobs:
                 log.html
                 report.html
                 playwright-log.txt
+                browser/screenshot/screenshot.png
 

@@ -4,7 +4,8 @@ Resource    keywords.resource
 
 *** Test Cases ***
 Search something
-    Open Browser    https://www.seznam.cz    firefox
+    New Browser    firefox
+    New Page    https://www.seznam.cz
     Fill Text    css=div > label > input[name=q]    Počasí
     Click    css=[data-dot='search-button']
     Wait For Load State
